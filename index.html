@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rankotha Travels - IATA Member Travel Agency</title>
+
+  <!-- Optional: put a favicon in same folder as favicon.png -->
+  <!-- <link rel="icon" href="favicon.png" /> -->
+
+  <style>
+    :root{
+      --navy:#1a2940;
+      --blue:#3b5998;
+      --gold:#d4a850;
+      --text:#2c3e50;
+      --muted:#6c757d;
+      --bg:#ffffff;
+      --soft:#f8f9fa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      overflow-x: hidden;
+      background: var(--bg);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 25px rgba(0,0,0,0.06);
+      z-index: 1000;
+      transition: all 0.3s;
+    }
+
+    .nav-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 1.05rem 3.25rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 220px;
+    }
+
+    .main-logo {
+      height: 64px;
+      width: auto;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      display: block;
+    }
+
+    .main-logo:hover { transform: scale(1.03); }
+
+    .nav-center {
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 3.2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      transition: all 0.25s;
+      padding: 0.5rem 0;
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .nav-menu a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--blue);
+      transition: width 0.25s;
+    }
+
+    .nav-menu a:hover { color: var(--blue); }
+    .nav-menu a:hover::after { width: 100%; }
+
+    .iata-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 1.4rem;
+      background: white;
+      border: 2px solid #0b5394;
+      border-radius: 50px;
+      transition: all 0.25s;
+      box-shadow: 0 4px 15px rgba(11, 83, 148, 0.1);
+      white-space: nowrap;
+    }
+
+    .iata-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(11, 83, 148, 0.2);
+    }
+
+    .iata-logo { width: 50px; height: auto; }
+
+    .iata-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .iata-text span:first-child {
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .iata-text span:last-child {
+      font-size: 1rem;
+      color: #0b5394;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 45%, var(--gold) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      padding-top: 110px; /* space for fixed nav */
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.07) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      padding: 2.2rem;
+    }
+
+    /* BIG IMPORTANT LOGO IN HERO */
+    .hero-logo {
+      width: min(780px, 92vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 2rem;
+      filter: drop-shadow(0 16px 40px rgba(0,0,0,0.35));
+      animation: fadeInUp 0.9s ease;
+    }
+
+    .hero h1 {
+      font-size: 3.6rem;
+      margin-bottom: 1.4rem;
+      font-weight: 200;
+      letter-spacing: 3px;
+      animation: fadeInUp 1s ease 0.1s both;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      line-height: 1.8;
+      animation: fadeInUp 1s ease 0.22s both;
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0.95;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 1.25rem 3.5rem;
+      background: white;
+      color: var(--navy);
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+      animation: fadeInUp 1s ease 0.35s both;
+      text-transform: uppercase;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      background: #f8f9fa;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Services Section */
+    .services {
+      padding: 9rem 4rem;
+      max-width: 1600px;
+      margin: 0 auto;
+      background: white;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+      color: var(--navy);
+      font-weight: 200;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 6rem;
+      font-weight: 300;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 3.5rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 3.5rem;
+      border-radius: 0;
+      border: 1px solid #e9ecef;
+      transition: all 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--gold) 100%);
+      transition: left 0.35s;
+    }
+
+    .service-card:hover::before { left: 0; }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      border-color: var(--blue);
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      line-height: 2;
+      font-size: 1rem;
+    }
+
+    /* Destinations Section */
+    .destinations {
+      padding: 9rem 4rem;
+      background: var(--soft);
+    }
+
+    .destinations-grid {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 3rem;
+    }
+
+    .destination-card {
+      position: relative;
+      height: 500px;
+      border-radius: 0;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.45s;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    .destination-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    }
+
+    .destination-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 20%, rgba(0,0,0,0.8) 100%);
+      z-index: 1;
+      transition: all 0.35s;
+    }
+
+    .destination-card:hover::before {
+      background: linear-gradient(to bottom, transparent 10%, rgba(0,0,0,0.7) 100%);
+    }
+
+    .destination-card h3 {
+      position: absolute;
+      bottom: 3rem;
+      left: 3rem;
+      color: white;
+      font-size: 2.5rem;
+      z-index: 2;
+      font-weight: 200;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .dest-1 { 
+      background: linear-gradient(135deg, rgba(26, 41, 64, 0.7) 0%, rgba(44, 69, 112, 0.7) 100%), 
+                  url('https://about.manet.travel/wp-content/uploads/2023/11/Manet-Travel_Destinazioni-Europa.png') center/cover no-repeat; 
+    }
+    .dest-2 { 
+      background: linear-gradient(135deg, rgba(212, 168, 80, 0.7) 0%, rgba(184, 146, 46, 0.7) 100%), 
+                  url('https://www.explore.co.uk/medialibraries/explore/explore-media/destinations/middle%20east/middle-east-header.jpg?ext=.jpg&width=1920&format=webp&quality=80&v=201704241032%201920w') center/cover no-repeat; 
+    }
+    .dest-3 { 
+      background: linear-gradient(135deg, rgba(59, 89, 152, 0.7) 0%, rgba(30, 58, 95, 0.7) 100%), 
+                  url('https://media.cnn.com/api/v1/images/stellar/prod/221005113254-02-asia-pacific-travel-region.jpg?c=original') center/cover no-repeat; 
+    }
+
+    /* Map Section */
+    .map-section {
+      padding: 9rem 4rem;
+      background: white;
+    }
+
+    .map-wrapper {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .map-container {
+      height: 550px;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+      border: 1px solid #e9ecef;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Contact Page */
+    .contact-page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 100px;
+    }
+
+    .contact-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 45%, var(--gold) 100%);
+      color: white;
+      padding: 7rem 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .contact-hero::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1.2rem;
+      font-weight: 200;
+      letter-spacing: 4px;
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .contact-hero p {
+      font-size: 1.25rem;
+      font-weight: 300;
+      position: relative;
+    }
+
+    .contact-container {
+      max-width: 1600px;
+      margin: -5rem auto 0;
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 5rem;
+      border-radius: 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    .contact-form h2 {
+      color: var(--navy);
+      margin-bottom: 3rem;
+      font-size: 2.5rem;
+      font-weight: 200;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .form-group { margin-bottom: 2.5rem; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.8rem;
+      color: #495057;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1.2rem;
+      border: 2px solid #e9ecef;
+      border-radius: 0;
+      font-size: 1rem;
+      transition: all 0.25s;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(59, 89, 152, 0.08);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 1.35rem;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: white;
+      border: none;
+      border-radius: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    .contact-info {
+      background: white;
+      padding: 5rem;
+      border-radius: 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    .contact-info h2 {
+      color: var(--navy);
+      margin-bottom: 3rem;
+      font-size: 2.5rem;
+      font-weight: 200;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .info-item {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .info-item:last-child { border-bottom: none; }
+
+    .info-text h3 {
+      color: #495057;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+    }
+
+    .info-text p {
+      color: var(--muted);
+      line-height: 2;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0d1117;
+      color: #8b949e;
+      padding: 5rem 4rem 2.5rem;
+    }
+
+    .footer-content {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 5rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-section h3 {
+      color: white;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .footer-section p { line-height: 2; font-size: 0.98rem; }
+
+    .footer-section a {
+      color: #8b949e;
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .footer-section a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 3rem;
+      border-top: 1px solid #21262d;
+      font-size: 0.9rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .nav-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.2rem;
+        padding: 1.35rem 1.6rem;
+      }
+      .logo-wrapper { justify-content: center; min-width: auto; }
+      .nav-center { order: 2; }
+      .iata-badge { justify-content: center; order: 3; margin: 0 auto; }
+      .hero { padding-top: 165px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-logo { height: 54px; }
+      .hero-logo { width: min(520px, 92vw); margin-bottom: 1.5rem; }
+      .hero h1 { font-size: 2.35rem; letter-spacing: 2px; }
+      .hero p { font-size: 1.05rem; }
+      .section-title { font-size: 2.2rem; }
+      .contact-container { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; }
+      .services-grid, .destinations-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo-wrapper">
+        <!-- IMPORTANT: Put your logo file in Image folder -->
+        <img src="Image/logo.png" alt="Rankotha Travels Logo" class="main-logo" onclick="showPage('home')" />
+      </div>
+
+      <div class="nav-center">
+        <ul class="nav-menu">
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="iata-badge">
+        <!-- You can replace this with a local file later if you want -->
+        <img src="Image/iata-logo.png" alt="IATA logo" class="iata-logo" />
+        <div class="iata-text">
+          <span>Member of</span>
+          <span>IATA</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Page -->
+  <div id="homePage" class="home-page">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <!-- MAIN HERO LOGO -->
+        <img src="Image/logo.png" alt="Rankotha Travels" class="hero-logo" />
+
+        <h1>Explore the World</h1>
+        <p>
+          Experience exceptional travel services with Sri Lanka's trusted IATA member agency.
+          We transform your travel dreams into extraordinary journeys.
+        </p>
+        <a href="#" class="cta-button" onclick="showPage('contact')">Begin Your Journey</a>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">Comprehensive travel solutions designed with excellence</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>International Flights</h3>
+          <p>
+            Access competitive fares from major airlines worldwide through our IATA membership.
+            Seamless booking experience with personalized service and expert guidance for all your flight requirements.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Tailored Travel Packages</h3>
+          <p>
+            Meticulously crafted itineraries designed around your unique preferences, schedule, and budget.
+            From luxury escapes to cultural explorations, we create unforgettable experiences.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Visa Consultation</h3>
+          <p>
+            Expert guidance through complex visa application processes for destinations worldwide.
+            Our experienced consultants ensure complete and accurate documentation for hassle-free approvals.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Premium Accommodations</h3>
+          <p>
+            Exclusive hotel partnerships offering competitive rates without compromising quality.
+            From boutique properties to international chains, we secure the perfect stay for your journey.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Travel Protection</h3>
+          <p>
+            Comprehensive insurance coverage for complete peace of mind.
+            Protect your investment and travel confidently knowing you're covered for any unforeseen circumstances.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Corporate Solutions</h3>
+          <p>
+            Dedicated business travel management including expense optimization, preferred vendor programs,
+            and 24/7 executive support for all your corporate travel needs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations">
+      <h2 class="section-title">Featured Destinations</h2>
+      <p class="section-subtitle">Discover the world's most captivating locations</p>
+
+      <div class="destinations-grid">
+        <div class="destination-card dest-1"><h3>Europe</h3></div>
+        <div class="destination-card dest-2"><h3>Middle East</h3></div>
+        <div class="destination-card dest-3"><h3>Asia Pacific</h3></div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+      <h2 class="section-title">Visit Our Office</h2>
+      <p class="section-subtitle">104/A Pitagara Mawatha, Dankotuwa, Sri Lanka</p>
+
+      <div class="map-wrapper">
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.5244871820747!2d79.98703187501753!3d7.324355292684638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2fb3d8806ede5%3A0x34f014f50e8c1834!2s104%2FA%20Pitagara%20Mawatha%2C%20Dankotuwa!5e0!3m2!1sen!2slk!4v1234567890!5m2!1sen!2slk"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Contact Page -->
+  <div id="contactPage" class="contact-page">
+    <div class="contact-hero">
+      <h1>Contact Us</h1>
+      <p>Let us craft your perfect journey</p>
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-form">
+        <h2>Send Message</h2>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" name="destination" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-button">Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <h2>Information</h2>
+
+        <div class="info-item">
+          <div class="info-text">
+            <h3>Office Address</h3>
+            <p>104/A Pitagara Mawatha<br />Dankotuwa<br />Sri Lanka</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-text">
+            <h3>Phone</h3>
+            <p>+94 779022940<br />+94 77 1850915</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-text">
+            <h3>Email</h3>
+            <p>rankotha@outlook.com</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-text">
+            <h3>Business Hours</h3>
+            <p>Monday - Friday: 9:00 AM - 6:00 PM<br />Saturday: 10:00 AM - 4:00 PM<br />Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Rankotha Travels</h3>
+        <p>
+          As a proud IATA member, Rankotha Travels delivers world-class travel services with unmatched professionalism.
+          We specialize in creating seamless, extraordinary travel experiences for discerning clients worldwide.
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="#" onclick="showPage('home')">Home</a></p>
+        <p><a href="#" onclick="showPage('contact')">Contact</a></p>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--gold);">IATA Member</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>104/A Pitagara Mawatha<br />Dankotuwa, Sri Lanka</p>
+        <p style="margin-top: 1.5rem;">+94 32 226 5678</p>
+        <p>info@rankothatravels.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Rankotha Travels. All Rights Reserved. | IATA Accredited Travel Agency</p>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(page) {
+      const homePage = document.getElementById("homePage");
+      const contactPage = document.getElementById("contactPage");
+
+      if (page === "home") {
+        homePage.style.display = "block";
+        contactPage.style.display = "none";
+      } else if (page === "contact") {
+        homePage.style.display = "none";
+        contactPage.style.display = "block";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      alert("Thank you for contacting Rankotha Travels. Our team will respond within 24 hours.");
+      event.target.reset();
+    }
+
+    // Ensure Home shows first on load
+    document.addEventListener("DOMContentLoaded", () => showPage("home"));
+  </script>
+</body>
+</html>
